@@ -1,5 +1,6 @@
 
-import { Sun, Moon, Search } from "lucide-react";
+import { Sun, Moon, Search, Settings } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function Header({ theme, toggleTheme }) {
   return (
@@ -8,17 +9,31 @@ export default function Header({ theme, toggleTheme }) {
         <Search size={18} />
         <input
           type="search"
-          placeholder="Search compendium"
+          placeholder="Search your compendium..."
         />
       </div>
 
-      <button
-        className="theme-button"
-        onClick={toggleTheme}
-        aria-label="Toggle theme"
-      >
-        {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
-      </button>
+      <div className="header-actions">
+        <Link
+          to="/settings"
+          className="theme-button"
+          aria-label="Open settings"
+        >
+          <Settings size={20} />
+        </Link>
+
+        <button
+          className="theme-button"
+          onClick={toggleTheme}
+          aria-label="Toggle appearance"
+        >
+          {theme === "dark" ? (
+            <Sun size={20} />
+          ) : (
+            <Moon size={20} />
+          )}
+        </button>
+      </div>
     </header>
   );
 }

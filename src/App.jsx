@@ -9,9 +9,10 @@ import CompendiumPage from "./pages/CompendiumPage";
 import CharactersPage from "./pages/CharactersPage";
 import CampaignsPage from "./pages/CampaignsPage";
 import NotesPage from "./pages/NotesPage";
+import SettingsPage from "./pages/SettingsPage";
 
 export default function App() {
-  const { theme, toggleTheme } = useTheme();
+  const themeSettings = useTheme();
 
   return (
     <BrowserRouter>
@@ -19,8 +20,8 @@ export default function App() {
         <Route
           element={
             <AppLayout
-              theme={theme}
-              toggleTheme={toggleTheme}
+              theme={themeSettings.theme}
+              toggleTheme={themeSettings.toggleTheme}
             />
           }
         >
@@ -29,6 +30,12 @@ export default function App() {
           <Route path="/characters" element={<CharactersPage />} />
           <Route path="/campaigns" element={<CampaignsPage />} />
           <Route path="/notes" element={<NotesPage />} />
+          <Route
+            path="/settings"
+            element={
+              <SettingsPage {...themeSettings} />
+            }
+          />
         </Route>
       </Routes>
     </BrowserRouter>
