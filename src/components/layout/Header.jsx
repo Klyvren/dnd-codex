@@ -9,7 +9,7 @@ export default function Header({ theme, toggleTheme }) {
         <Search size={18} />
         <input
           type="search"
-          placeholder="Search your compendium..."
+          placeholder="Search compendium"
         />
       </div>
 

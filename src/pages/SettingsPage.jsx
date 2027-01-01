@@ -44,7 +44,7 @@ export default function SettingsPage({
     <div className="page-content settings-page">
       <h1>Settings</h1>
       <p className="settings-description">
-        Customize your D&D Compendium appearance.
+        Customize your Codex appearance.
       </p>
 
       <section className="settings-section">
